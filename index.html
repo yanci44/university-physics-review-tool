@@ -682,10 +682,10 @@ function toast(msg, kind) {
 /* ---------- XP / 连续天数 / 成就 ---------- */
 const LEVELS = ['新手农夫', '播种学徒', '物理小工', '麦田助手', '公式学徒', '农场工匠', '星夜学者', '大物能手', '丰收大师', '传奇农夫'];
 function levelInfo() {
-  const th = [0, 80, 200, 380, 600, 900, 1300, 1800, 2400, 3200, 4200];
-  let i = 0; for (; i < LEVELS.length; i++) if (S.xp >= th[i]) break;
-  if (i >= LEVELS.length) return { name: '传奇农夫', cur: th[th.length - 1], next: null };
-  return { name: LEVELS[i], cur: th[i], next: th[i + 1] };
+  const th = [0, 80, 200, 380, 600, 900, 1300, 1800, 2400, 3200];
+  let i = 0;
+  for (let k = 0; k < LEVELS.length; k++) if (S.xp >= th[k]) i = k;
+  return { name: LEVELS[i], cur: th[i], next: i + 1 < LEVELS.length ? th[i + 1] : null };
 }
 function addXP(n) { S.xp += n; }
 function touchDay() {
